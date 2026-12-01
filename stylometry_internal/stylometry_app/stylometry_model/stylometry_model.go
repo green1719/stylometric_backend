@@ -28,6 +28,7 @@ type Sample struct {
 	ID                    uint       `gorm:"primaryKey;column:ID"`
 	TextCreator           string     `gorm:"column:TextCreator;size:160;not null"`
 	ShortDescription      string     `gorm:"column:ShortDescription;size:800"`
+	VisualDescriptionEN   string     `gorm:"column:VisualDescriptionEN;size:100"`
 	Status                Status     `gorm:"column:Status;type:varchar(20);not null;default:'draft';index"`
 	ImageURL              string     `gorm:"column:ImageURL;size:500;not null;default:'/stylometry_static/stylometry_default_image.svg'"`
 	VideoURL              string     `gorm:"column:VideoURL;size:500;not null;default:'/stylometry_static/stylometry_default_video.svg'"`

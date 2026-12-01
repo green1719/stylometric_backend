@@ -1,3 +1,17 @@
 .env
 .git
 screenshots
+frontend/
+frontend_lab5_from_git/
+native_app/
+deliverables/
+generated_images/
+graphify-out/
+report_assets/
+report_assets_actual/
+postman/
+postman_uploads/
+tools/
+*.zip
+*.pdf
+*.docx

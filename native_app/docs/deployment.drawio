@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-01T21:00:00.000Z" agent="Codex" version="24.0.0">
+  <diagram name="Развёртывание Tauri + AI">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1400" pageHeight="900">
+      <root>
+        <mxCell id="0" /><mxCell id="1" parent="0" />
+        <mxCell id="title" value="Стилометрия · нативное приложение с поиском по изображению" style="text;html=1;align=center;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#2d2925;" vertex="1" parent="1"><mxGeometry x="70" y="25" width="1240" height="50" as="geometry" /></mxCell>
+        <mxCell id="mac" value="MacBook Air · Wi-Fi 192.168.1.142" style="swimlane;html=1;startSize=42;rounded=1;strokeColor=#665c52;fillColor=#ede8e1;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="60" y="100" width="1260" height="680" as="geometry" /></mxCell>
+        <mxCell id="native" value="Стилометрия.app · Tauri 2&lt;br&gt;React + Redux · 2 гостевые страницы&lt;br&gt;SigLIP / Transformers.js + ONNX WASM&lt;br&gt;API :8080 · изображения :9000" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#754b3e;fillColor=#fff9f2;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="95" y="195" width="350" height="165" as="geometry" /></mxCell>
+        <mxCell id="docker" value="Docker Compose · серверные службы" style="swimlane;html=1;startSize=38;rounded=1;strokeColor=#6b7280;fillColor=#e8edf0;fontSize=18;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="555" y="170" width="715" height="540" as="geometry" /></mxCell>
+        <mxCell id="api" value="Go / Gin API&lt;br&gt;192.168.1.142:8080&lt;br&gt;GET /api/samples" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#456b62;fillColor=#e7f2eb;fontSize=16;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="620" y="240" width="270" height="110" as="geometry" /></mxCell>
+        <mxCell id="db" value="PostgreSQL :5432&lt;br&gt;StylometrySamples&lt;br&gt;VisualDescriptionEN" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#456b62;fillColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="955" y="240" width="255" height="110" as="geometry" /></mxCell>
+        <mxCell id="minio" value="MinIO :9000&lt;br&gt;изображения карточек" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#456b62;fillColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="620" y="460" width="270" height="95" as="geometry" /></mxCell>
+        <mxCell id="redis" value="Redis :6379&lt;br&gt;серверный кэш" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#456b62;fillColor=#ffffff;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="955" y="460" width="255" height="95" as="geometry" /></mxCell>
+        <mxCell id="e1" value="HTTP по IP Wi-Fi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#754b3e;fontSize=13;" edge="1" parent="1" source="native" target="api"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="SQL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#456b62;fontSize=13;" edge="1" parent="1" source="api" target="db"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" value="медиа" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#456b62;fontSize=13;" edge="1" parent="1" source="api" target="minio"><mxGeometry relative="1" as="geometry" /></mxCell>
+        </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

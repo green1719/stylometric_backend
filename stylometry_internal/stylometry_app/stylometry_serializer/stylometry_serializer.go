@@ -10,6 +10,7 @@ type SampleResponseDTO struct {
 	ID                    uint       `json:"stylometry_sample_id"`
 	TextCreator           string     `json:"stylometry_sample_text_creator"`
 	ShortDescription      string     `json:"stylometry_sample_descr"`
+	VisualDescriptionEN   string     `json:"stylometry_sample_visual_description_en"`
 	ImageURL              string     `json:"stylometry_sample_image_url"`
 	VideoURL              string     `json:"stylometry_sample_video_url"`
 	AverageSentenceLength float64    `json:"stylometry_sample_average_sentence_length"`
@@ -38,6 +39,7 @@ func SampleResponse(stylometry_sample model.Sample, stylometry_current_user_id u
 		ID:                    stylometry_sample.ID,
 		TextCreator:           stylometry_sample.TextCreator,
 		ShortDescription:      stylometry_sample.ShortDescription,
+		VisualDescriptionEN:   stylometry_sample.VisualDescriptionEN,
 		ImageURL:              stylometry_sample.ImageURL,
 		VideoURL:              stylometry_sample.VideoURL,
 		AverageSentenceLength: stylometry_sample.AverageSentenceLength,

@@ -384,6 +384,9 @@ func seedDatabase(stylometry_db *gorm.DB) error {
 	if stylometry_err := stylometryUpdateLegacySeedMedia(stylometry_db, stylometry_samples); stylometry_err != nil {
 		return stylometry_err
 	}
+	if stylometry_err := stylometryBackfillVisualDescriptions(stylometry_db); stylometry_err != nil {
+		return stylometry_err
+	}
 	if stylometry_err := stylometryArchiveExtraSeedSamples(stylometry_db); stylometry_err != nil {
 		return stylometry_err
 	}
@@ -455,6 +458,7 @@ func stylometrySeedSample(stylometry_id uint, stylometry_text_creator string, st
 		ID:                    stylometry_id,
 		TextCreator:           stylometry_text_creator,
 		ShortDescription:      stylometry_text,
+		VisualDescriptionEN:   stylometryVisualDescription(stylometry_key),
 		Status:                stylometry_status,
 		ImageURL:              stylometryMinIOMediaURL("stylometry_images/stylometry_" + stylometry_key + ".jpg"),
 		VideoURL:              stylometryMinIOMediaURL("stylometry_videos/stylometry_" + stylometry_key + ".mp4"),
@@ -463,6 +467,41 @@ func stylometrySeedSample(stylometry_id uint, stylometry_text_creator string, st
 		UpdatedAt:             stylometry_updated_at,
 		CreatorID:             1,
 	}
+}
+
+// The English text describes the picture, not the Russian literary excerpt.
+// It is the only text compared with a query image by the native application.
+func stylometryVisualDescription(key string) string {
+	return map[string]string{
+		"tolstoy":    "Elderly writer with a long white beard, dark coat, and garden behind him.",
+		"chekhov":    "Dark-haired writer wearing round glasses and a suit, resting his face on one hand.",
+		"dostoevsky": "Serious bearded writer in a dark brown coat against a black background.",
+		"turgenev":   "Elderly white-haired novelist with a full beard seated in a green garden.",
+		"pushkin":    "Young curly-haired poet in a black coat, holding a white feather quill.",
+		"gogol":      "Pale writer with shoulder-length dark hair and a black coat in a dark room.",
+		"lermontov":  "Young dark-haired poet in a military uniform with mountains behind him.",
+	}[key]
+}
+
+// Fill old seeded records once. A later manual edit in PostgreSQL is preserved.
+func stylometryBackfillVisualDescriptions(db *gorm.DB) error {
+	for id, key := range map[uint]string{
+		1: "tolstoy", 2: "chekhov", 3: "dostoevsky", 4: "turgenev",
+		5: "pushkin", 6: "gogol", 7: "lermontov",
+	} {
+		if err := db.Model(&model.Sample{}).
+			Where(`"ID" = ? AND ("VisualDescriptionEN" IS NULL OR "VisualDescriptionEN" = '')`, id).
+			Update("VisualDescriptionEN", stylometryVisualDescription(key)).Error; err != nil {
+			return err
+		}
+	}
+	// An existing published Tolstoy sample uses a different image from the seed.
+	if err := db.Model(&model.Sample{}).
+		Where(`"ID" = ? AND "TextCreator" LIKE ? AND ("VisualDescriptionEN" IS NULL OR "VisualDescriptionEN" = '')`, 8, "Лев Толстой%").
+		Update("VisualDescriptionEN", "Elderly white-bearded writer in a dark jacket, writing in an open book.").Error; err != nil {
+		return err
+	}
+	return nil
 }
 
 func stylometrySeedPlaceholderSample(stylometry_id uint, stylometry_text_creator string, stylometry_status model.Status) model.Sample {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-01T21:00:00.000Z" agent="Codex" version="24.0.0">
+  <diagram name="ER · StylometrySamples">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1200" pageHeight="800">
+      <root>
+        <mxCell id="0"/><mxCell id="1" parent="0"/>
+        <mxCell id="title" value="ER-диаграмма · корпус текстовых образцов" style="text;html=1;align=center;fontSize=24;fontStyle=1;fontColor=#2d2925;" vertex="1" parent="1"><mxGeometry x="65" y="25" width="1070" height="55" as="geometry"/></mxCell>
+        <mxCell id="users" value="&lt;b&gt;Users&lt;/b&gt;&lt;hr&gt;ID : integer · PK&lt;br&gt;Name : varchar(120)&lt;br&gt;Password : varchar(255)" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6b7280;fillColor=#ffffff;fontSize=16;align=left;spacingLeft=20;verticalAlign=top;spacingTop=15;" vertex="1" parent="1"><mxGeometry x="85" y="165" width="280" height="180" as="geometry"/></mxCell>
+        <mxCell id="samples" value="&lt;b&gt;StylometrySamples&lt;/b&gt;&lt;hr&gt;ID : integer · PK&lt;br&gt;CreatorID : integer · FK → Users.ID&lt;br&gt;TextCreator : varchar(160)&lt;br&gt;ShortDescription : varchar(800)&lt;br&gt;&lt;b&gt;VisualDescriptionEN : varchar(100)&lt;/b&gt;&lt;br&gt;Status : varchar(20)&lt;br&gt;ImageURL : varchar(500)&lt;br&gt;VideoURL : varchar(500)&lt;br&gt;AverageSentenceLength : double&lt;br&gt;ConjunctionFrequency : double&lt;br&gt;CreatedAt, UpdatedAt : timestamp" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#754b3e;fillColor=#fff9f2;fontSize=16;align=left;spacingLeft=20;verticalAlign=top;spacingTop=15;" vertex="1" parent="1"><mxGeometry x="440" y="130" width="390" height="410" as="geometry"/></mxCell>
+        <mxCell id="likes" value="&lt;b&gt;Likes&lt;/b&gt;&lt;hr&gt;ID : integer · PK&lt;br&gt;UserID : integer · FK → Users.ID&lt;br&gt;SampleID : integer · FK → StylometrySamples.ID" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#6b7280;fillColor=#ffffff;fontSize=16;align=left;spacingLeft=20;verticalAlign=top;spacingTop=15;" vertex="1" parent="1"><mxGeometry x="885" y="165" width="280" height="180" as="geometry"/></mxCell>
+        <mxCell id="u_s" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#754b3e;fontSize=14;" edge="1" parent="1" source="users" target="samples"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="u_l" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6b7280;fontSize=14;" edge="1" parent="1" source="users" target="likes"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="205" y="620"/><mxPoint x="1015" y="620"/></Array></mxGeometry></mxCell>
+        <mxCell id="s_l" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;strokeColor=#6b7280;fontSize=14;" edge="1" parent="1" source="samples" target="likes"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="note" value="VisualDescriptionEN — 50–100 символов на английском; вектор вычисляется в Tauri и хранится в Redux, не в PostgreSQL." style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#bdb4aa;fillColor=#f5f2ee;fontSize=15;align=center;verticalAlign=middle;" vertex="1" parent="1"><mxGeometry x="310" y="670" width="660" height="70" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
