@@ -366,6 +366,53 @@ func (stylometry_repository *Repository) FilteredSamples(stylometry_max_avg_len 
 	return stylometry_samples, nil
 }
 
+// PaginatedSamples limits every database read, including reads without a filter.
+func (r *Repository) PaginatedSamples(maxLength *float64, page, limit int) ([]model.Sample, int64, error) {
+	query := r.DB.Model(&model.Sample{}).Where(`"Status" = ?`, model.StatusPublished)
+	if maxLength != nil {
+		query = query.Where(`"AverageSentenceLength" <= ?`, *maxLength)
+	}
+	var total int64
+	if err := query.Count(&total).Error; err != nil {
+		return nil, 0, err
+	}
+	var samples []model.Sample
+	err := query.Preload("Likes").Order(`"AverageSentenceLength" ASC, "ID" ASC`).Limit(limit).Offset((page - 1) * limit).Find(&samples).Error
+	if err != nil {
+		return nil, 0, err
+	}
+	r.fillDefaultMedia(samples)
+	return samples, total, nil
+}
+
+// RandomFeedSamples picks at most 100 unique published IDs in PostgreSQL.
+func (r *Repository) RandomFeedSamples() ([]model.Sample, error) {
+	var ids []uint
+	if err := r.DB.Model(&model.Sample{}).Where(`"Status" = ?`, model.StatusPublished).
+		Select(`"ID"`).Order("random()").Limit(100).Pluck("ID", &ids).Error; err != nil {
+		return nil, err
+	}
+	if len(ids) == 0 {
+		return []model.Sample{}, nil
+	}
+	var samples []model.Sample
+	if err := r.DB.Preload("Likes").Where(`"ID" IN ? AND "Status" = ?`, ids, model.StatusPublished).Find(&samples).Error; err != nil {
+		return nil, err
+	}
+	byID := make(map[uint]model.Sample, len(samples))
+	for _, sample := range samples {
+		byID[sample.ID] = sample
+	}
+	ordered := make([]model.Sample, 0, len(samples))
+	for _, id := range ids {
+		if sample, ok := byID[id]; ok {
+			ordered = append(ordered, sample)
+		}
+	}
+	r.fillDefaultMedia(ordered)
+	return ordered, nil
+}
+
 // fillDefaultMedia ставит дефолтные ссылки, если в БД они пустые.
 func (stylometry_repository *Repository) fillDefaultMedia(stylometry_samples []model.Sample) {
 	for stylometry_index := range stylometry_samples {

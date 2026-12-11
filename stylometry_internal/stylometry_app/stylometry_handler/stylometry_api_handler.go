@@ -66,16 +66,24 @@ func stylometrySplitDraftText(stylometry_text string) (string, string, error) {
 
 // APIGetSampleList godoc
 // @Summary Список опубликованных образцов
-// @Description Без фильтра возвращает все опубликованные образцы. Без JWT признаки владельца и лайка равны 0; с действительным JWT вычисляются для вошедшего пользователя.
+// @Description Возвращает страницу опубликованных образцов (не более 50). Без JWT признаки владельца и лайка равны 0.
 // @Tags API: образцы
 // @Produce json
 // @Param stylometry_avg_len query number false "Максимальная средняя длина предложения, от 0 до 30"
+// @Param page query integer false "Номер страницы, от 1"
+// @Param limit query integer false "Размер страницы, от 1 до 50"
 // @Success 200 {object} SwaggerSampleListResponse
 // @Failure 400 {object} SwaggerErrorResponse
 // @Failure 401 {object} SwaggerErrorResponse
 // @Failure 500 {object} SwaggerErrorResponse
 // @Router /api/samples [get]
 func (stylometry_h *SampleHandler) APIGetSampleList(stylometry_ctx *gin.Context) {
+	page, pageErr := strconv.Atoi(stylometry_ctx.DefaultQuery("page", "1"))
+	limit, limitErr := strconv.Atoi(stylometry_ctx.DefaultQuery("limit", "20"))
+	if pageErr != nil || limitErr != nil || page < 1 || page > 1000000 || limit < 1 || limit > 50 {
+		stylometry_ctx.JSON(http.StatusBadRequest, gin.H{"error": "page должен быть от 1 до 1000000, limit от 1 до 50"})
+		return
+	}
 	stylometry_raw_filter := strings.TrimSpace(stylometry_ctx.Query("stylometry_avg_len"))
 
 	var stylometry_max_avg_len *float64
@@ -90,7 +98,7 @@ func (stylometry_h *SampleHandler) APIGetSampleList(stylometry_ctx *gin.Context)
 		stylometry_max_avg_len = &stylometry_num
 	}
 
-	stylometry_samples, stylometry_err := stylometry_h.Repository.FilteredSamples(stylometry_max_avg_len)
+	stylometry_samples, total, stylometry_err := stylometry_h.Repository.PaginatedSamples(stylometry_max_avg_len, page, limit)
 	if stylometry_err != nil {
 		logrus.Error(stylometry_err)
 		stylometry_ctx.JSON(http.StatusInternalServerError, gin.H{"error": "ошибка базы данных"})
@@ -99,6 +107,7 @@ func (stylometry_h *SampleHandler) APIGetSampleList(stylometry_ctx *gin.Context)
 
 	stylometry_ctx.JSON(http.StatusOK, gin.H{
 		"items": serializer.SampleListResponse(stylometry_samples, auth.UserID(stylometry_ctx)),
+		"page":  page, "limit": limit, "total": total,
 	})
 }
 

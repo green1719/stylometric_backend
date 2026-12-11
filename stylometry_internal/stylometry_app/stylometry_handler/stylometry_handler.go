@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/gin-gonic/gin"
+	"github.com/redis/go-redis/v9"
 	"github.com/sirupsen/logrus"
 
 	"stylometry/stylometry_internal/stylometry_app/stylometry_analysis"
@@ -26,6 +27,7 @@ type SampleHandler struct {
 	Repository  *repository.Repository
 	TokenIssuer *auth.Issuer
 	Blacklist   auth.Blacklist
+	FeedRedis   *redis.Client
 }
 
 // NewSampleHandler создаёт HTTP-контроллер.

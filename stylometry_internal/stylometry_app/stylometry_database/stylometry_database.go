@@ -335,6 +335,7 @@ func stylometryEnsureIndexes(stylometry_db *gorm.DB) error {
 		`CREATE UNIQUE INDEX IF NOT EXISTS "idx_users_name_unique" ON "Users" ("Name")`,
 		`CREATE UNIQUE INDEX IF NOT EXISTS "idx_one_draft_per_user" ON "StylometrySamples" ("CreatorID") WHERE "Status" = 'draft'`,
 		`CREATE UNIQUE INDEX IF NOT EXISTS "idx_user_sample_like" ON "Likes" ("UserID", "SampleID")`,
+		`CREATE INDEX IF NOT EXISTS "idx_samples_published_length_id" ON "StylometrySamples" ("AverageSentenceLength", "ID") WHERE "Status" = 'published'`,
 	} {
 		if stylometry_err := stylometry_db.Exec(stylometry_sql).Error; stylometry_err != nil {
 			return stylometry_err

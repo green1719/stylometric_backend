@@ -34,6 +34,7 @@ func StartServer() {
 		logrus.Fatal("ошибка подключения к Redis: ", err)
 	}
 	sampleHandler := handler.NewSampleHandler(repo, issuer, blacklist)
+	sampleHandler.FeedRedis = blacklist.Client()
 	requireJWT := auth.RequireJWT(issuer, repo.UserExists, blacklist)
 	optionalJWT := auth.OptionalJWT(issuer, repo.UserExists, blacklist)
 
@@ -56,6 +57,7 @@ func StartServer() {
 	{
 		apiRoutes.GET("/samples", optionalJWT, sampleHandler.APIGetSampleList)
 		apiRoutes.GET("/samples/feed", optionalJWT, sampleHandler.APIGetSampleFeed)
+		apiRoutes.GET("/samples/feed/batch", optionalJWT, sampleHandler.APIGetFeedBatch)
 		apiRoutes.GET("/samples/draft", requireJWT, sampleHandler.APIGetSampleDraft)
 		apiRoutes.POST("/samples", requireJWT, sampleHandler.APIPostSampleDraft)
 		apiRoutes.PUT("/samples/draft/publish", requireJWT, sampleHandler.APIPutSamplePublishDraft)

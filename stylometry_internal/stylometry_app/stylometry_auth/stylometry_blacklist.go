@@ -26,6 +26,8 @@ type RedisBlacklist struct {
 	client *redis.Client
 }
 
+func (blacklist *RedisBlacklist) Client() *redis.Client { return blacklist.client }
+
 // NewRedisBlacklistFromEnv проверяет конфигурацию и доступность Redis при запуске.
 func NewRedisBlacklistFromEnv() (*RedisBlacklist, error) {
 	address := strings.TrimSpace(os.Getenv("REDIS_ADDR"))

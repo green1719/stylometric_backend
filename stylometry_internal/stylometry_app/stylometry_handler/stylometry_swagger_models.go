@@ -11,6 +11,9 @@ type SwaggerErrorResponse struct {
 
 type SwaggerSampleListResponse struct {
 	Items []serializer.SampleResponseDTO `json:"items"`
+	Page int `json:"page"`
+	Limit int `json:"limit"`
+	Total int64 `json:"total"`
 }
 
 type SwaggerDraftResponse struct {
