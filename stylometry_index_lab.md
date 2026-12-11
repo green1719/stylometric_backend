@@ -17,7 +17,7 @@ docker compose -f stylometry_docker-compose.yml exec postgres psql -U stylometry
 
 ## Показ
 
-Откройте React `/grid`. Ползунок меняет SQL-фильтр `"AverageSentenceLength" <= значение`, кнопки переключают страницы по 20 карточек. Запрос `GET /api/samples?page=2&limit=20&stylometry_avg_len=4.5` возвращает `items`, `page`, `limit`, `total`; больше 50 карточек API не принимает.
+Откройте React из отдельного репозитория `stylometric_frontend` на `/grid`. Ползунок меняет SQL-фильтр `"AverageSentenceLength" <= значение`, кнопки переключают страницы по 20 карточек. Запрос `GET /api/samples?page=2&limit=20&stylometry_avg_len=4.5` возвращает `items`, `page`, `limit`, `total`; больше 50 карточек API не принимает.
 
 Для сравнения планов и фактического времени одного запроса запустите:
 
